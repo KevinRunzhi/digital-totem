@@ -1,0 +1,73 @@
+# ===== 依赖 =====
+# Node
+node_modules/
+frontend/node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv/
+env/
+ENV/
+
+# ===== 构建产物 =====
+# 前端构建输出（由 npm run build 生成，不纳入版本控制）
+frontend/dist/
+*.local
+
+# 打包/发布
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ===== 环境/密钥 =====
+.env
+.env.*
+!.env.example
+
+# ===== 系统/编辑器 =====
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# ===== 日志/缓存 =====
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+.coverage.*
+
+# ===== 测试/临时 =====
+coverage/
+*.bak

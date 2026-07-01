@@ -1,0 +1,214 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0f0f1a;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  color: #e8e8f0;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+.canvas-container {
+  position: absolute;
+  inset: 0;
+  cursor: crosshair;
+  /* 移动端拖动绘制时不触发页面滚动/手势 */
+  touch-action: none;
+}
+
+/* UI 覆盖层：不拦截画布点击 */
+.ui-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+}
+
+.ui-top,
+.ui-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ui-bottom {
+  align-items: flex-end;
+}
+
+/* 品牌区 */
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand-title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, #9b5de5, #f15bb5, #00bbf9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: #8a8aa0;
+  letter-spacing: 1px;
+}
+
+/* 在线人数 */
+.online-count {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(20, 20, 35, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 13px;
+  pointer-events: auto;
+}
+
+.online-count .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dot-online {
+  background: #06d6a0;
+  box-shadow: 0 0 8px #06d6a0;
+}
+
+.dot-offline {
+  background: #ef476f;
+}
+
+.online-count .count {
+  font-weight: 700;
+  color: #fff;
+}
+
+.online-count .label {
+  color: #b0b0c8;
+}
+
+.online-count .status {
+  color: #6a6a82;
+  font-size: 11px;
+}
+
+/* 工具栏 */
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: rgba(20, 20, 35, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: auto;
+}
+
+.tool-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tool-label {
+  font-size: 11px;
+  color: #6a6a82;
+  width: 28px;
+  letter-spacing: 1px;
+}
+
+.color-palette {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.color-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+  padding: 0;
+}
+
+.color-swatch:hover {
+  transform: scale(1.15);
+}
+
+.color-swatch.active {
+  border-color: #fff;
+  transform: scale(1.15);
+}
+
+.brush-sizes {
+  display: flex;
+  gap: 6px;
+}
+
+.brush-btn {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  padding: 0;
+}
+
+.brush-btn.active {
+  border-color: #9b5de5;
+  background: rgba(155, 93, 229, 0.15);
+}
+
+.brush-dot {
+  background: #e8e8f0;
+  border-radius: 50%;
+  display: block;
+}
+
+.hint {
+  font-size: 12px;
+  color: #6a6a82;
+  letter-spacing: 1px;
+  text-align: right;
+  pointer-events: none;
+}
