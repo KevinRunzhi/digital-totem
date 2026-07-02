@@ -6,8 +6,19 @@ export const COLORS = [
   "#9b5de5", "#f15bb5", "#fee440", "#00bbf9",
 ];
 
-// 笔刷尺寸档位（虚拟单位，与 backend ALLOWED_SIZES 一致）
+// 笔刷尺寸档位（虚拟单位，与后端 ALLOWED_SIZES 一致）
 export const BRUSH_SIZES = [4, 6, 10];
+
+// 表情列表（与 backend/config.py 的 ALLOWED_EMOJIS 保持一致）
+export const EMOJIS = [
+  "😀", "😂", "🥳", "❤️", "🔥", "✨", "👀", "🎉", "🌟", "💀",
+];
+
+// 表情默认尺寸（虚拟单位，与后端 ALLOWED_SIZES 一致）
+export const DEFAULT_EMOJI_SIZE = 10;
+
+// 渲染时 emoji 的字体缩放系数（经验值，可根据实际效果微调）
+export const EMOJI_FONT_SCALE = 2.5;
 
 // 像素寿命（毫秒），用于驱动透明度衰减，须与后端 PIXEL_LIFETIME_MS 一致
 // Vite 构建时从环境变量注入，默认 60000
@@ -19,3 +30,4 @@ export const CANVAS_VIRTUAL_SIZE = 1000;
 
 // 衰减动画刷新间隔（毫秒）
 export const FADE_FRAME_MS = 100;
+

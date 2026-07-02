@@ -212,3 +212,59 @@ body,
   text-align: right;
   pointer-events: none;
 }
+
+/* 工具切换 */
+.tool-tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.tool-tabs button {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #b0b0c8;
+  cursor: pointer;
+  font-size: 13px;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.tool-tabs button.active {
+  border-color: #9b5de5;
+  color: #fff;
+  background: rgba(155, 93, 229, 0.15);
+}
+
+/* 表情选择面板 */
+.emoji-palette {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-width: 180px;
+}
+
+.emoji-btn {
+  width: 32px;
+  height: 32px;
+  font-size: 18px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+  padding: 0;
+}
+
+.emoji-btn:hover {
+  transform: scale(1.1);
+}
+
+.emoji-btn.active {
+  border-color: #9b5de5;
+  background: rgba(155, 93, 229, 0.15);
+}

@@ -4,11 +4,13 @@ import OnlineCount from "./components/OnlineCount";
 import Toolbar from "./components/Toolbar";
 import { usePixels } from "./hooks/usePixels";
 import { useSocket } from "./hooks/useSocket";
-import { COLORS } from "./constants";
+import { COLORS, DEFAULT_EMOJI_SIZE, EMOJIS } from "./constants";
 
 export default function App() {
+  const [tool, setTool] = useState("pixel"); // "pixel" | "emoji"
   const [color, setColor] = useState(COLORS[4]); // 默认紫色
   const [size, setSize] = useState(6);
+  const [emoji, setEmoji] = useState(EMOJIS[0]);
   const [onlineCount, setOnlineCount] = useState(0);
 
   const { pixels, handlePixelMessage } = usePixels();
@@ -27,17 +29,26 @@ export default function App() {
 
   const { status, send } = useSocket(handleMessage);
 
-  // 点击画布放置像素
+  // 点击画布放置像素或表情
   const handlePlace = useCallback(
     (nx, ny) => {
-      send({ type: "place_pixel", x: nx, y: ny, color, size });
+      if (tool === "emoji") {
+        send({ type: "place_pixel", x: nx, y: ny, emoji, size: DEFAULT_EMOJI_SIZE });
+      } else {
+        send({ type: "place_pixel", x: nx, y: ny, color, size });
+      }
     },
-    [send, color, size]
+    [send, tool, emoji, color, size]
   );
 
   return (
     <div className="app">
-      <CanvasStage pixelsRef={pixels} onPlace={handlePlace} brushSize={size} />
+      <CanvasStage
+        pixelsRef={pixels}
+        onPlace={handlePlace}
+        brushSize={size}
+        tool={tool}
+      />
       <div className="ui-overlay">
         <div className="ui-top">
           <div className="brand">
@@ -48,8 +59,12 @@ export default function App() {
         </div>
         <div className="ui-bottom">
           <Toolbar
+            tool={tool}
+            onToolChange={setTool}
             color={color}
             onColorChange={setColor}
+            emoji={emoji}
+            onEmojiChange={setEmoji}
             size={size}
             onSizeChange={setSize}
           />

@@ -4,11 +4,12 @@ from pydantic import BaseModel, Field
 
 
 class Pixel(BaseModel):
-    """单个像素。所有坐标为归一化值 (0~1)。"""
+    """单个像素或表情。所有坐标为归一化值 (0~1)。"""
     id: str
     x: float = Field(ge=0.0, le=1.0)
     y: float = Field(ge=0.0, le=1.0)
-    color: str
+    color: str | None = None
+    emoji: str | None = None
     size: int
     expireAt: int  # Unix 毫秒时间戳，像素的死亡时刻
 
@@ -19,7 +20,8 @@ class PlacePixelMessage(BaseModel):
     type: str = "place_pixel"
     x: float = Field(ge=0.0, le=1.0)
     y: float = Field(ge=0.0, le=1.0)
-    color: str
+    color: str | None = None
+    emoji: str | None = None
     size: int
 
 

@@ -13,7 +13,7 @@ from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from config import ALLOWED_COLORS, ALLOWED_SIZES, CLEANUP_INTERVAL_MS, STATIC_DIR
+from config import ALLOWED_COLORS, ALLOWED_EMOJIS, ALLOWED_SIZES, CLEANUP_INTERVAL_MS, STATIC_DIR
 from state import state
 
 
@@ -75,11 +75,11 @@ async def handle_message(ws: WebSocket, msg: dict) -> None:
     mtype = msg.get("type")
 
     if mtype == "place_pixel":
-        await handle_place_pixel(ws, msg)
+        await handle_place_content(ws, msg)
 
 
-async def handle_place_pixel(ws: WebSocket, msg: dict) -> None:
-    """校验并放置一个像素，广播给所有人。"""
+async def handle_place_content(ws: WebSocket, msg: dict) -> None:
+    """校验并放置一个像素或表情，广播给所有人。"""
     # 基础校验：坐标范围
     try:
         x = float(msg.get("x", -1))
@@ -89,16 +89,23 @@ async def handle_place_pixel(ws: WebSocket, msg: dict) -> None:
     if not (0.0 <= x <= 1.0 and 0.0 <= y <= 1.0):
         return
 
-    color = msg.get("color", "")
     size = msg.get("size", 0)
-
-    # 颜色与尺寸白名单校验（防异常载荷）
-    if color not in ALLOWED_COLORS:
-        return
     if size not in ALLOWED_SIZES:
         return
 
-    pixel = state.add_pixel(x, y, color, int(size))
+    emoji = msg.get("emoji")
+    if emoji is not None:
+        # 表情请求：emoji 优先，忽略 color
+        if emoji not in ALLOWED_EMOJIS:
+            return
+        pixel = state.add_pixel(x, y, int(size), emoji=emoji)
+    else:
+        # 像素请求：color 必须存在且合法
+        color = msg.get("color")
+        if color not in ALLOWED_COLORS:
+            return
+        pixel = state.add_pixel(x, y, int(size), color=color)
+
     if pixel is None:
         # 画布已满，静默丢弃（P1 可加频率限制与反馈）
         return

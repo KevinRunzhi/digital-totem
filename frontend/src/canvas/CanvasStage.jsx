@@ -16,7 +16,7 @@ import { FADE_FRAME_MS } from "../constants";
  * 进入其内部 drag 流程，可能拦截后续 mousemove，导致轨迹中断。
  * 原生事件绕过 Konva 事件层，最可靠。
  */
-export default function CanvasStage({ pixelsRef, onPlace, brushSize }) {
+export default function CanvasStage({ pixelsRef, onPlace, brushSize, tool }) {
   const containerRef = useRef(null);
   const stageRef = useRef(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
@@ -30,6 +30,8 @@ export default function CanvasStage({ pixelsRef, onPlace, brushSize }) {
   brushRef.current = brushSize;
   const onPlaceRef = useRef(onPlace);
   onPlaceRef.current = onPlace;
+  const toolRef = useRef(tool);
+  toolRef.current = tool;
 
   // 自适应窗口尺寸
   useEffect(() => {
@@ -82,6 +84,13 @@ export default function CanvasStage({ pixelsRef, onPlace, brushSize }) {
     const onDown = (e) => {
       const n = getNorm(e.clientX, e.clientY);
       if (!n) return;
+
+      // 表情模式下只放置一次，不进入拖动连发模式
+      if (toolRef.current === "emoji") {
+        placeAt(n.x, n.y);
+        return;
+      }
+
       isDrawing.current = true;
       placeAt(n.x, n.y);
       // 触摸场景下阻止滚动，避免拖动时页面跟随移动
@@ -90,6 +99,8 @@ export default function CanvasStage({ pixelsRef, onPlace, brushSize }) {
 
     const onMove = (e) => {
       if (!isDrawing.current) return;
+      // 表情模式下不响应拖动
+      if (toolRef.current === "emoji") return;
       const n = getNorm(e.clientX, e.clientY);
       if (!n) return;
       if (lastPlaced.current) {

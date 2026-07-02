@@ -30,8 +30,15 @@ class CanvasState:
 
     # ---- 像素管理 ----
 
-    def add_pixel(self, x: float, y: float, color: str, size: int) -> Pixel | None:
-        """新增一个像素，返回像素对象。画布满则返回 None。"""
+    def add_pixel(
+        self,
+        x: float,
+        y: float,
+        size: int,
+        color: str | None = None,
+        emoji: str | None = None,
+    ) -> Pixel | None:
+        """新增一个像素或表情，返回对象。画布满则返回 None。"""
         if len(self.pixels) >= MAX_PIXELS:
             return None
         self._counter += 1
@@ -40,6 +47,7 @@ class CanvasState:
             x=x,
             y=y,
             color=color,
+            emoji=emoji,
             size=size,
             expireAt=now_ms() + PIXEL_LIFETIME_MS,
         )
